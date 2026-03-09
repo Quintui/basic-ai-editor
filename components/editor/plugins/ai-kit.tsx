@@ -47,7 +47,7 @@ export const aiChatPlugin = AIChatPlugin.extend({
               },
               {
                 at: PathApi.next(editor.selection!.focus.path.slice(0, 1)),
-              }
+              },
             );
           });
 
@@ -68,7 +68,7 @@ export const aiChatPlugin = AIChatPlugin.extend({
                 });
               });
             },
-            { split: isFirst }
+            { split: isFirst },
           );
         }
 
@@ -78,7 +78,7 @@ export const aiChatPlugin = AIChatPlugin.extend({
             () => {
               applyAISuggestions(editor, content);
             },
-            { split: isFirst }
+            { split: isFirst },
           );
         }
       },
@@ -92,4 +92,8 @@ export const aiChatPlugin = AIChatPlugin.extend({
   },
 });
 
-export const AIKit = [...MarkdownKit, AIPlugin.withComponent(AILeaf), aiChatPlugin];
+export const AIKit = [
+  ...MarkdownKit,
+  AIPlugin.withComponent(AILeaf),
+  aiChatPlugin,
+];

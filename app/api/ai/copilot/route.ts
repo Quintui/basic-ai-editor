@@ -1,24 +1,19 @@
-import { createOpenRouter } from "@openrouter/ai-sdk-provider";
-import { generateText } from "ai";
 import { NextResponse } from "next/server";
 
-export async function POST(req: Request) {
-  const { apiKey: key, model, prompt, system } = await req.json();
-  const apiKey = key || process.env.OPENROUTER_API_KEY;
+import { mastra } from "@/src/mastra";
+import { copilotRequestSchema } from "@/src/mastra/editor/schemas";
 
-  if (!apiKey) {
-    return NextResponse.json({ error: "Missing OpenRouter API key." }, { status: 401 });
-  }
+export async function POST(req: Request) {
+  const { prompt, system } = copilotRequestSchema.parse(await req.json());
 
   try {
-    const openrouter = createOpenRouter({ apiKey });
-    const result = await generateText({
+    const result = await mastra.getAgent("copilotAgent").generate(prompt, {
       abortSignal: req.signal,
-      maxOutputTokens: 50,
-      model: openrouter(resolveModel(model, "openai/gpt-4o-mini")),
-      prompt,
-      system,
-      temperature: 0.7,
+      instructions: system,
+      modelSettings: {
+        maxOutputTokens: 50,
+        temperature: 0.7,
+      },
     });
 
     return NextResponse.json({ text: result.text });
@@ -29,9 +24,4 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ error: "Failed to process AI request" }, { status: 500 });
   }
-}
-
-function resolveModel(model: string | undefined, fallback: string) {
-  if (!model) return fallback;
-  return model;
 }
