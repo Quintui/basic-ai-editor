@@ -9,7 +9,16 @@ import { useEditorRef, usePluginOption } from "platejs/react";
 import { aiChatPlugin } from "@/components/editor/plugins/ai-kit";
 
 export type ToolName = "edit" | "generate";
-export type ChatMessage = UIMessage;
+type MessageDataPart = {
+  toolName: "comment" | ToolName;
+  comment?: {
+    blockId: string;
+    comment: string;
+    content: string;
+  };
+};
+
+export type ChatMessage = UIMessage<Record<string, never>, MessageDataPart>;
 export type Chat = UseChatHelpers<ChatMessage>;
 
 export const useChat = () => {
@@ -63,7 +72,7 @@ export const useChat = () => {
   );
 
   React.useEffect(() => {
-    editor.setOption(AIChatPlugin, "chat", pluginChat as never);
+    editor.setOption(AIChatPlugin, "chat", pluginChat);
   }, [editor, pluginChat]);
 
   return chat;

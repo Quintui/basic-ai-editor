@@ -139,7 +139,7 @@ export const getMarkdownWithSelection = (editor: SlateEditor) =>
 export function createEditorFromRequest(request: Pick<EditorCommandRequest, "ctx">) {
   return createSlateEditor({
     plugins: EditorBaseKit,
-    selection: request.ctx.selection as never,
-    value: request.ctx.children as never,
+    selection: request.ctx.selection,
+    value: request.ctx.children,
   });
 }

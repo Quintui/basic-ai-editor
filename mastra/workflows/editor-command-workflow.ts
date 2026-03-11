@@ -19,12 +19,15 @@ const deriveEditorContextStep = createStep({
   execute: async ({ inputData }) => {
     const editor = createEditorFromRequest(inputData);
     const hasSelection = editor.api.isExpanded();
+    const { ctx, messages, model } = inputData;
 
     return {
-      ...inputData,
+      ctx,
+      messages,
+      model,
       hasSelection,
       isMultiBlocks: isMultiBlocks(editor),
-      toolName: inputData.ctx.toolName ?? (hasSelection ? "edit" : "generate"),
+      toolName: ctx.toolName ?? (hasSelection ? "edit" : "generate"),
     };
   },
 });

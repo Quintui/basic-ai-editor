@@ -1,26 +1,24 @@
 import { getMarkdown } from "@platejs/ai";
-import type { UIMessage } from "ai";
 import dedent from "dedent";
 
-import type { EditorCommandRequest } from "./schemas";
+import type { DerivedEditorCommandRequest } from "./schemas";
 import {
   addSelection,
   buildStructuredPrompt,
   createEditorFromRequest,
   formatTextFromMessages,
   getMarkdownWithSelection,
-  isMultiBlocks,
 } from "./utils";
 
-export function buildGeneratePrompt(request: EditorCommandRequest) {
+export function buildGeneratePrompt(request: DerivedEditorCommandRequest) {
   const editor = createEditorFromRequest(request);
-  const messages = request.messages as UIMessage[];
+  const { hasSelection, isMultiBlocks, messages } = request;
 
-  if (!isMultiBlocks(editor) && editor.api.isExpanded()) {
+  if (!isMultiBlocks && hasSelection) {
     addSelection(editor);
   }
 
-  const backgroundData = editor.api.isExpanded()
+  const backgroundData = hasSelection
     ? getMarkdownWithSelection(editor)
     : getMarkdown(editor, { type: "block" });
 
@@ -46,11 +44,11 @@ export function buildGeneratePrompt(request: EditorCommandRequest) {
   });
 }
 
-export function buildEditPrompt(request: EditorCommandRequest) {
+export function buildEditPrompt(request: DerivedEditorCommandRequest) {
   const editor = createEditorFromRequest(request);
-  const messages = request.messages as UIMessage[];
+  const { isMultiBlocks, messages } = request;
 
-  if (isMultiBlocks(editor)) {
+  if (isMultiBlocks) {
     const backgroundData = getMarkdownWithSelection(editor);
 
     return buildStructuredPrompt({

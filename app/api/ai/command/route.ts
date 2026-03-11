@@ -1,5 +1,5 @@
 import { handleWorkflowStream } from "@mastra/ai-sdk";
-import { createUIMessageStreamResponse } from "ai";
+import { createUIMessageStreamResponse, type UIMessageChunk } from "ai";
 import { NextResponse } from "next/server";
 
 import { mastra } from "@/mastra";
@@ -27,7 +27,7 @@ export async function POST(req: Request) {
       workflowId: "editorCommandWorkflow",
     });
 
-    return createUIMessageStreamResponse({ stream: stream as never });
+    return createUIMessageStreamResponse({ stream: stream as ReadableStream<UIMessageChunk> });
   } catch {
     return NextResponse.json(
       { error: "Failed to process AI request" },
