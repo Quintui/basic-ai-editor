@@ -3,7 +3,7 @@ import dedent from "dedent";
 import type { UIMessage } from "ai";
 import type { SlateEditor } from "platejs";
 
-import { addSelection, buildStructuredPrompt, formatTextFromMessages, getMarkdownWithSelection, isMultiBlocks } from "./utils";
+import { addSelection, buildStructuredPrompt, formatTextFromMessages, getMarkdownWithSelection, isMultiBlocks } from "./prompt-utils";
 
 export function getGeneratePrompt(editor: SlateEditor, { messages }: { messages: UIMessage[] }) {
   if (!isMultiBlocks(editor) && editor.api.isExpanded()) {

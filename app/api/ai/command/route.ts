@@ -2,8 +2,8 @@ import { handleWorkflowStream } from "@mastra/ai-sdk";
 import { createUIMessageStreamResponse } from "ai";
 import { NextResponse } from "next/server";
 
-import { mastra } from "@/src/mastra";
-import { editorCommandRequestSchema } from "@/src/mastra/editor/schemas";
+import { mastra } from "@/mastra";
+import { editorCommandRequestSchema } from "@/mastra/editor/schemas";
 
 export const maxDuration = 30;
 

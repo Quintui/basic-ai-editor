@@ -20,14 +20,16 @@ export function buildGeneratePrompt(request: EditorCommandRequest) {
     addSelection(editor);
   }
 
-  const backgroundData = editor.api.isExpanded() ? getMarkdownWithSelection(editor) : getMarkdown(editor, { type: "block" });
+  const backgroundData = editor.api.isExpanded()
+    ? getMarkdownWithSelection(editor)
+    : getMarkdown(editor, { type: "block" });
 
   return buildStructuredPrompt({
     backgroundData,
     examples: [
-      'USER: Summarize the selected text. -> Return a concise summary.',
-      'USER: Explain this paragraph. -> Return a plain-language explanation.',
-      'USER: Continue writing. -> Return the next fitting markdown content only.',
+      "USER: Summarize the selected text. -> Return a concise summary.",
+      "USER: Explain this paragraph. -> Return a plain-language explanation.",
+      "USER: Continue writing. -> Return the next fitting markdown content only.",
     ],
     history: formatTextFromMessages(messages),
     rules: dedent`

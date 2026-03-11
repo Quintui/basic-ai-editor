@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { mastra } from "@/src/mastra";
-import { copilotRequestSchema } from "@/src/mastra/editor/schemas";
+import { mastra } from "@/mastra";
+import { copilotRequestSchema } from "@/mastra/editor/schemas";
 
 export async function POST(req: Request) {
   const { prompt, system } = copilotRequestSchema.parse(await req.json());
@@ -22,6 +22,9 @@ export async function POST(req: Request) {
       return NextResponse.json(null, { status: 408 });
     }
 
-    return NextResponse.json({ error: "Failed to process AI request" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to process AI request" },
+      { status: 500 },
+    );
   }
 }

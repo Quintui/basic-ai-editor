@@ -30,7 +30,9 @@ export const buildStructuredPrompt = ({
   rules?: string;
   task?: string;
 }) => {
-  const formattedExamples = examples?.map((example) => tag("example", example)).join("\n");
+  const formattedExamples = examples
+    ?.map((example) => tag("example", example))
+    .join("\n");
 
   const context = sections([
     backgroundData &&
@@ -61,7 +63,8 @@ export const buildStructuredPrompt = ({
     tag("context", context),
     task,
     outputFormatting && tag("outputFormatting", outputFormatting),
-    prefilledResponse !== undefined && tag("prefilledResponse", prefilledResponse),
+    prefilledResponse !== undefined &&
+      tag("prefilledResponse", prefilledResponse),
   ]);
 };
 
@@ -72,8 +75,13 @@ export function getTextFromMessage(message: UIMessage) {
     .join("");
 }
 
-export function formatTextFromMessages(messages: UIMessage[], options?: { limit?: number }) {
-  const historyMessages = options?.limit ? messages.slice(-options.limit) : messages;
+export function formatTextFromMessages(
+  messages: UIMessage[],
+  options?: { limit?: number },
+) {
+  const historyMessages = options?.limit
+    ? messages.slice(-options.limit)
+    : messages;
 
   return historyMessages
     .map((message) => {
@@ -101,7 +109,9 @@ export const addSelection = (editor: SlateEditor) => {
 };
 
 const removeEscapeSelection = (editor: SlateEditor, text: string) => {
-  let newText = text.replace(`\\${SELECTION_START}`, SELECTION_START).replace(`\\${SELECTION_END}`, SELECTION_END);
+  let newText = text
+    .replace(`\\${SELECTION_START}`, SELECTION_START)
+    .replace(`\\${SELECTION_END}`, SELECTION_END);
 
   if (!newText.includes(SELECTION_END)) {
     const [, end] = RangeApi.edges(editor.selection!);
@@ -125,7 +135,8 @@ const removeEscapeSelection = (editor: SlateEditor, text: string) => {
   return newText;
 };
 
-export const isMultiBlocks = (editor: SlateEditor) => editor.api.blocks({ mode: "highest" }).length > 1;
+export const isMultiBlocks = (editor: SlateEditor) =>
+  editor.api.blocks({ mode: "highest" }).length > 1;
 
 export const getMarkdownWithSelection = (editor: SlateEditor) =>
   removeEscapeSelection(editor, getMarkdown(editor, { type: "block" }));
